@@ -1,0 +1,85 @@
+/* Hallmark · shape: one-day timeline, hero → program → day → prices → space → enroll → contacts · genre: editorial · theme: custom · job: visit+book · idea: "Головна прожита як один день садочка: від ранкового сонця о 8:00 до семи вечірніх зірок о 20:00" · vibe: "теплий, дорослий, точний, ранок-вечір"
+ * paper: #F4C534→#FFFFFF→#1F1B46 · accent: #E2561C · display: Alegreya · body: Geologica · hero: типографський H1 на фірмовому жовтому + жива смуга дня 8:00–20:00 · nav: біла фіксована шапка, 6 якорів + телефон · footer: Night із сімома зірками · imagery: client photos · signature: відмітка «Зараз у садочку» і сім зірок о 20:00
+ * axes: light/roman-serif/chromatic-yellow · surface: absolute white for the day sections (concept §5) · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (client photos are 2021 phone shots), kept them small and 3:2/4:5-cropped, the first screen is carried by type and the day bar */
+/* Hallmark · waive 7b · tokens.css --white #FFFFFF, site.css .surface-day · concept.md §5 Look: «White #FFFFFF — дневные разделы… Не кремовый (штамп)»; approved concept outranks the reflex (docs/process/hallmark.md, priority 2) */
+/* Hallmark · answered F19 · 1440px: Geologica 400/500 for text, Alegreya 600/700 for heads · the type spec of the approved concept (concept.md §5 Типографика: Alegreya 600/700 + Italic 500, Geologica 300–600) */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md): fields from design/concept.md; waivers go right below it. */
+/* Client design tokens: ONLY from design/concept.md (veon-concept: colors, fonts). Breakpoints: 768 (md), 1024 (lg), 1200 (xl). */
+:root {
+  /* palette (concept §5 Look) */
+  --sun: #F4C534;
+  --white: #FFFFFF;
+  --night: #1F1B46;
+  --ember: #E2561C;
+  --ember-deep: #B4400F;
+  --muted: #57536E;
+  --mist: #C9C6E0;
+  --line: #E4E1EC;
+
+  /* semantic roles (names of demo base) */
+  --color-bg: var(--white);
+  --color-text: var(--night);
+  --color-accent: var(--ember);
+  --color-accent-text: var(--ember-deep);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-morning: var(--sun);
+  --color-evening: var(--night);
+  --color-on-evening: var(--white);
+  --color-on-evening-muted: var(--mist);
+  --color-star: var(--sun);
+  --color-focus: var(--night);
+  --color-focus-on-dark: var(--sun);
+  --color-placeholder: var(--line);
+
+  /* type */
+  --font-display: "Alegreya", "Alegreya fallback", Georgia, serif;
+  --font-body: "Geologica", "Geologica fallback", Arial, sans-serif;
+  --fs-h1: clamp(2.375rem, 1.306rem + 4.381vw, 5.25rem);
+  --fs-h2: clamp(2rem, 1.443rem + 2.286vw, 3.5rem);
+  --fs-h3: clamp(1.5rem, 1.361rem + 0.571vw, 1.875rem);
+  --fs-price: clamp(4rem, 2.7rem + 5.333vw, 7.5rem);
+  --fs-phone: clamp(1.625rem, 0.9rem + 3vw, 4rem);
+  --fs-lead: clamp(1.1875rem, 1.118rem + 0.286vw, 1.375rem);
+  --fs-body: clamp(1.0625rem, 1.039rem + 0.095vw, 1.125rem);
+  --fs-small: clamp(0.875rem, 0.851rem + 0.095vw, 0.9375rem);
+  --lh-display: 1.06;
+  --lh-body: 1.55;
+  --measure: 64ch;
+
+  /* space: rhythm of 8 */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4.5rem;
+  --s-7: 7rem;
+  --s-8: 10rem;
+  --section-y: clamp(4rem, 2.5rem + 6vw, 8.5rem);
+  --space: clamp(1.25rem, 0.3rem + 3.9vw, 5rem);
+  --gutter: clamp(1rem, 0.75rem + 0.6vw, 1.5rem);
+  --container: 1280px;
+  --header-h: 60px;
+
+  /* shape */
+  --radius: 4px;
+  --radius-pill: 999px;
+  --btn-h: 56px;
+  --tap: 44px;
+  --ring: 2px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-micro: 180ms;
+  --dur-step: 360ms;
+  --dur: 700ms;
+  --star-step: 90ms;
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 72px; --btn-h: 52px; }
+}
+@media (max-width: 767px) {
+  :root { --star-step: 60ms; }
+}

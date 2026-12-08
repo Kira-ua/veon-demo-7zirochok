@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Program from "../components/Program.astro";
+import Day from "../components/Day.astro";
+import Prices from "../components/Prices.astro";
+import Space from "../components/Space.astro";
+import Enroll from "../components/Enroll.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { NAME, PHONE_MAIN, PHONE_SECOND, EMAIL, INSTAGRAM, FACEBOOK } from "../data/site";
+
+const title = "Приватний садочок 7 Зірочок у Львові: повний день 8:00–20:00";
+const description = "Приватний дитячий садочок у Львові на пл. Князя Святослава, 5/8: пн–пт 8:00–20:00, Монтессорі, англійська й польська, міні-групи 3–5 дітей.";
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "ChildCare",
+  name: NAME,
+  description,
+  address: { "@type": "PostalAddress", streetAddress: "площа Князя Святослава, 5/8", addressLocality: "Львів", addressCountry: "UA" },
+  telephone: [PHONE_MAIN.href.replace("tel:", ""), PHONE_SECOND.href.replace("tel:", "")],
+  email: EMAIL.label,
+  openingHours: "Mo-Fr 08:00-20:00",
+  sameAs: [INSTAGRAM, FACEBOOK],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Program />
+  <Day />
+  <Prices />
+  <Space />
+  <Enroll />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>
+<script src="../scripts/now.ts"></script>
+<script src="../scripts/page.ts"></script>

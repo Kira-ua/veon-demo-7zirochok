@@ -1,0 +1,58 @@
+---
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import { PHONE_MAIN, DOCUMENTS } from "../data/site";
+// W-F008, W-F023: дзвінок директору → візит з дитиною → угода й оплата. Вік і місця — W-UX-R014 (даних немає).
+---
+<Section id="enroll" class="enroll surface-evening on-dark section" rec="W-UX-R002,W-UX-R010">
+  <div class="container grid">
+    <p class="axis num" aria-hidden="true">20:00</p>
+    <div class="body enroll__body">
+      <h2 class="enroll__h2">Як вступити до садочка</h2>
+      <ol class="route">
+        <li class="route__step">
+          <p class="route__text">Подзвоніть директору й домовтеся про зустріч</p>
+          <div class="route__call">
+            <CallButton variant="star" />
+            <a class="route__tel num" href={PHONE_MAIN.href}>{PHONE_MAIN.label}</a>
+          </div>
+        </li>
+        <li class="route__step"><p class="route__text">Приходьте з дитиною подивитися садочок</p></li>
+        <li class="route__step"><p class="route__text">Укладіть угоду та оплатіть</p></li>
+      </ol>
+      <p class="enroll__note muted">Вік дитини й вільні місця уточніть у директора.</p>
+
+      <div class="docs">
+        <h3>Документи для вступу</h3>
+        <ul class="docs__list">
+          {DOCUMENTS.map((d) => <li>{d}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .enroll__h2 { max-width: 16ch; }
+  .route { margin-top: var(--s-5); display: grid; gap: 0; counter-reset: none; }
+  /* the route: one line from the call to the contract, no step numbers */
+  .route__step { padding: 0 0 var(--s-4) var(--s-3); border-left: 2px solid color-mix(in srgb, var(--mist) 40%, transparent); }
+  .route__step:first-child { border-left-color: var(--sun); }
+  .route__step:last-child { padding-bottom: 0; }
+  .route__text { font: 600 var(--fs-h3)/1.2 var(--font-display); max-width: 30ch; }
+  .route__call { margin-top: var(--s-3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+  .route__call :global(.btn) { width: 100%; }
+  .route__tel { color: var(--white); font-weight: 500; text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }
+  .enroll__note { margin-top: var(--s-4); font-size: var(--fs-lead); }
+  .docs { margin-top: var(--s-6); }
+  .docs h3 { margin-bottom: var(--s-2); }
+  .docs__list li { padding-block: .75rem; border-bottom: 1px solid color-mix(in srgb, var(--mist) 30%, transparent); }
+  @media (min-width: 640px) { .route__call :global(.btn) { width: auto; } }
+  @media (min-width: 1024px) {
+    .enroll__body { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .enroll__h2 { grid-column: 1 / -1; }
+    .route { grid-column: 1 / 7; }
+    .enroll__note { grid-column: 1 / 7; }
+    .docs { grid-column: 7 / -1; grid-row: 2 / span 2; margin-top: var(--s-5); }
+  }
+</style>

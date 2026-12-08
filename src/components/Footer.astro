@@ -1,0 +1,32 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { NAME, PHONE_MAIN, INSTAGRAM, FACEBOOK, FUTURE_PAGES, FUTURE_NOTE } from "../data/site";
+---
+<footer class="ftr surface-evening on-dark" data-rec="W-UX-R007">
+  <div class="container ftr__in">
+    <a class="ftr__mark" href="#top">{NAME}</a>
+    <ul class="ftr__col">
+      <li><a class="num" href={PHONE_MAIN.href}>{PHONE_MAIN.label}</a></li>
+      <li><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href={FACEBOOK} target="_blank" rel="noopener">Facebook</a></li>
+    </ul>
+    <ul class="ftr__col" aria-label="Скоро на сайті">
+      {FUTURE_PAGES.map((p) => <li><FutureLink note={FUTURE_NOTE}>{p}</FutureLink></li>)}
+    </ul>
+    <p class="ftr__copy">© {NAME}</p>
+  </div>
+</footer>
+
+<style>
+  .ftr { padding-block: var(--s-5) var(--s-6); border-top: 1px solid color-mix(in srgb, var(--mist) 25%, transparent); font-size: var(--fs-small); }
+  .ftr__in { display: grid; gap: var(--s-4); }
+  .ftr__mark { font: 700 1.75rem/1 var(--font-display); color: var(--sun); text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; justify-self: start; }
+  .ftr__col { display: grid; gap: 0; }
+  .ftr__col a { min-height: var(--tap); display: inline-flex; align-items: center; color: var(--white); text-underline-offset: .3em; }
+  .ftr__copy { color: var(--mist); }
+  @media (min-width: 768px) {
+    .ftr__in { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+    .ftr__copy { grid-column: 1 / -1; }
+  }
+  @media (max-width: 1023px) { .ftr { padding-bottom: calc(var(--s-6) + 72px); } }
+</style>

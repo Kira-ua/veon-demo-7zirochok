@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import CallButton from "../components/CallButton.astro";
+---
+<Base lang="uk" title="Сторінку не знайдено — 7 Зірочок" description="Такої сторінки немає. Поверніться на головну садочка 7 Зірочок.">
+  <section class="nf surface-evening on-dark">
+    <div class="container">
+      <h1>Такої сторінки немає</h1>
+      <p class="nf__text">Можливо, посилання застаріло. Усе про садочок зібрано на головній.</p>
+      <p class="nf__actions"><a class="btn btn--star" href="./">На головну</a></p>
+      <CallButton variant="star" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  :global(body) { padding-top: 0; }
+  .nf { min-height: calc(100svh - var(--header-h)); display: grid; align-items: center; padding-block: var(--section-y); }
+  .nf h1 { font-size: var(--fs-h2); text-wrap: balance; }
+  .nf__text { margin-top: var(--s-2); font-size: var(--fs-lead); color: var(--mist); max-width: 40ch; }
+  .nf__actions { margin-block: var(--s-4) var(--s-2); }
+</style>

@@ -1,0 +1,139 @@
+---
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import Icon from "./Icon.astro";
+import { PHONE_MAIN, ADDRESS_SHORT, SCHEDULE, pct } from "../data/site";
+
+const H1 = "Приватний садочок у Львові, де день триває з 8:00 до 20:00";
+// Bar labels (concept §5): above the track and below it, so they never collide.
+const above = ["8:00", "10:40", "13:00", "16:15", "19:15"];
+const below = ["10:00", "11:20", "14:00", "17:10"];
+const slot = (t: string) => SCHEDULE.find((s) => s.from === t)!;
+const labelName = (t: string) => (t === "10:40" ? "майстерні" : slot(t).short);
+const hours = Array.from({ length: 13 }, (_, i) => 8 + i);
+const idle = "Працюємо пн–пт, 8:00–20:00";
+---
+<Section id="hero" class="hero surface-morning" rec="W-UX-R001,W-SEO-R001,W-SP-R001,S-G-R003">
+  <div class="container">
+    <div class="grid hero__grid">
+      <div class="hero__main">
+        <h1 class="hero__h1">{H1}</h1>
+        <ul class="hero__facts">
+          <li class="hero__facts-days">Пн–пт<span class="hero__facts-hours">, 8:00–20:00</span></li>
+          <li>{ADDRESS_SHORT}</li>
+          <li>Міні-групи 3–5 дітей</li>
+        </ul>
+        <div class="hero__actions">
+          <CallButton rec="W-UX-R001,W-UX-R002,W-SP-R012" />
+          <a class="hero__tel num" href={PHONE_MAIN.href} data-rec="W-UX-R002">{PHONE_MAIN.label}</a>
+          <a class="act act--down hero__prices" href="#prices"><span>Ціни</span><Icon name="down" /></a>
+        </div>
+      </div>
+      <ul class="hero__program" data-rec="W-UX-R010" aria-label="Коротко про програму">
+        <li>Монтессорі та сучасні програми</li>
+        <li>Англійська й польська</li>
+        <li>Логопед</li>
+        <li>П’ятиразове харчування</li>
+      </ul>
+    </div>
+
+    <!-- Signature: the day bar 8:00–20:00. Server-rendered without the marker position; src/scripts/now.ts places it (Europe/Kyiv). -->
+    <div class="daybar" data-daybar>
+      <div class="daybar__now" data-now style="--p:0">
+        <span class="daybar__needle" aria-hidden="true"></span>
+        <p class="daybar__chip" aria-live="polite"><span data-now-label>{idle}</span><span class="daybar__what" data-now-what></span></p>
+      </div>
+      <div class="daybar__row daybar__row--above" aria-hidden="true">
+        {above.map((t) => (
+          <span class:list={["daybar__label", { "daybar__label--end": pct(t) > 85 }]} style={pct(t) > 85 ? "right:0" : `left:${pct(t)}%`}>
+            <b class="num">{t}</b>{labelName(t)}
+          </span>
+        ))}
+      </div>
+      <div class="daybar__track" role="img" aria-label="Робочий день садочка з 8:00 до 20:00: від ранкової зустрічі до рухливих ігор увечері">
+        {SCHEDULE.map((s) => (
+          <span class:list={["daybar__seg", `is-${s.period}`]} style={`left:${pct(s.from)}%;width:${pct(s.to) - pct(s.from)}%`}></span>
+        ))}
+        {hours.map((h) => <span class="daybar__tick" style={`left:${((h - 8) / 12) * 100}%`}></span>)}
+      </div>
+      <div class="daybar__row daybar__row--below" aria-hidden="true">
+        {below.map((t) => (
+          <span class="daybar__label" style={`left:${pct(t)}%`}><b class="num">{t}</b>{labelName(t)}</span>
+        ))}
+      </div>
+    </div>
+
+    <!-- Phones and tablets: one line card instead of the full bar -->
+    <div class="daycard" data-daycard>
+      <p class="daycard__text"><span data-now-label>{idle}</span><span class="daycard__what" data-now-what></span></p>
+      <span class="daycard__line" aria-hidden="true"><span data-now-progress></span></span>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .hero { padding-block: var(--s-4) var(--s-4); }
+  .hero__grid { row-gap: var(--s-4); }
+  .hero__main { grid-column: 1 / -1; min-width: 0; }
+  .hero__h1 { font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -0.01em; }
+  .hero__facts { margin-top: var(--s-3); display: grid; gap: .125rem; font-size: var(--fs-lead); line-height: 1.4; }
+  .hero__facts-hours { display: inline; }
+  .hero__actions { margin-top: var(--s-4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); }
+  .hero__actions :global(.btn) { width: 100%; }
+  .hero__tel { display: none; font-weight: 500; text-decoration: none; min-height: var(--tap); align-items: center; }
+  .hero__program { display: none; }
+
+  @media (min-width: 640px) { .hero__actions :global(.btn) { width: auto; } .hero__tel { display: inline-flex; } }
+  @media (min-width: 1024px) {
+    .hero { padding-block: var(--s-6) var(--s-5); min-height: min(calc(100svh - var(--header-h)), 60rem); display: flex; }
+    .hero > .container { display: flex; flex-direction: column; justify-content: space-between; }
+    .hero__main { grid-column: 1 / 10; }
+    .hero__facts { display: flex; flex-wrap: wrap; gap: 0; font-size: 1.25rem; }
+    .hero__facts li + li { border-left: 1px solid var(--night); margin-left: 1rem; padding-left: 1rem; }
+    .hero__facts-hours { display: none; }
+    .hero__program { display: grid; align-content: end; grid-column: 10 / -1; gap: 0; font-size: var(--fs-small); padding-bottom: .5rem; }
+    .hero__program li { border-top: 1px solid var(--night); padding-block: .625rem; line-height: 1.35; }
+  }
+
+  /* Day bar (signature) */
+  .daybar { display: none; }
+  @media (min-width: 1200px) {
+    .daybar { display: block; position: relative; margin-top: var(--s-5); padding-top: 2.75rem; overflow-x: clip; }
+    .daybar__row { position: relative; height: 2.75rem; }
+    .daybar__label { position: absolute; bottom: .5rem; display: grid; font-size: .875rem; line-height: 1.25; white-space: nowrap; padding-left: .375rem; border-left: 1px solid var(--night); }
+    .daybar__row--below .daybar__label { bottom: auto; top: .5rem; }
+    .daybar__label--end { text-align: right; padding: 0 .375rem 0 0; border-left: 0; border-right: 1px solid var(--night); }
+    .daybar__label b { font-weight: 600; }
+    .daybar__track { position: relative; height: 14px; background: color-mix(in srgb, var(--night) 12%, transparent); border-radius: 2px; }
+    .daybar__seg { position: absolute; top: 0; bottom: 0; }
+    .daybar__seg.is-morning { background: var(--white); }
+    .daybar__seg.is-day { background: var(--mist); }
+    .daybar__seg.is-afternoon { background: var(--muted); }
+    .daybar__seg.is-evening { background: var(--night); }
+    .daybar__tick { position: absolute; top: -4px; bottom: -4px; width: 1px; background: var(--night); }
+    .daybar__now { position: absolute; inset: 0; pointer-events: none; transform: translateX(calc(var(--p) * 1%)); }
+    :global(.js) .daybar__now.is-moving { transition: transform var(--dur) var(--ease-out); }
+    .daybar__needle { position: absolute; left: -1.5px; top: 2.25rem; bottom: 2.75rem; width: 3px; background: var(--night); opacity: 0; }
+    .daybar__now.is-open .daybar__needle { opacity: 1; }
+    .daybar__chip { position: absolute; top: 0; left: 0; display: flex; gap: .5rem; align-items: baseline; padding: .375rem .875rem; border-radius: var(--radius-pill); background: var(--night); color: var(--white); font-size: .9375rem; line-height: 1.3; white-space: nowrap; transform: translateX(-1.5px); }
+    .daybar__now.is-late .daybar__chip { transform: translateX(calc(-100% + 1.5px)); }
+    .daybar__what:empty { display: none; }
+    .daybar__what { font-weight: 600; color: var(--sun); }
+    .daycard { display: none !important; }
+  }
+
+  /* Day card (< 1200) */
+  .daycard { margin-top: var(--s-4); padding-top: var(--s-2); border-top: 1px solid var(--night); min-height: 4.5rem; }
+  .daycard__text { display: grid; font-size: var(--fs-small); line-height: 1.4; }
+  .daycard__what { font-weight: 600; font-size: 1.0625rem; }
+  .daycard__what:empty { display: none; }
+  .daycard__line { display: block; margin-top: .625rem; height: 4px; background: color-mix(in srgb, var(--night) 15%, transparent); border-radius: 2px; overflow: hidden; }
+  .daycard__line span { display: block; height: 100%; background: var(--night); transform-origin: left; transform: scaleX(var(--p, 0)); }
+  :global(.js) .daycard.is-ready .daycard__text { animation: fade-in 200ms var(--ease-out); }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .daybar__now.is-moving { transition: none; }
+    :global(.js) .daycard.is-ready .daycard__text { animation: none; }
+  }
+</style>

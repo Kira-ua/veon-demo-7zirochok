@@ -1,0 +1,95 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import craft from "../assets/img/program-craft.jpg";
+// W-F006, W-F007, products_services; hours from the schedule W-F022.
+const care = ["Логопед", "Індивідуальний підхід", "Адаптація до колективу", "П’ятиразове харчування", "Можлива погодинна оплата"];
+---
+<Section id="program" class="program surface-day section" rec="W-UX-R010">
+  <div class="container grid">
+    <p class="axis num" aria-hidden="true">10:40</p>
+    <div class="body">
+      <h2 class="program__h2">Монтессорі разом із сучасними програмами</h2>
+      <p class="lead program__lead">Заняття в міні-групах по 3–5 дітей, за здібностями кожної дитини. Кожен напрям має свій час у розпорядку дня.</p>
+
+      <div class="program__grid">
+        <article class="dir dir--dev">
+          <p class="dir__time num">17:50</p>
+          <h3>Розвиток</h3>
+          <ul class="dir__big">
+            <li>письмо</li><li>читання</li><li>логіка</li><li>психологія</li><li>рахунок</li>
+          </ul>
+          <p class="muted dir__note">Увечері, з 17:50 до 19:00: мова, читання, письмо, підготовка до свят, музика.</p>
+        </article>
+
+        <article class="dir dir--lang">
+          <p class="dir__time num">16:15</p>
+          <h3>Мови</h3>
+          <p>Спілкування англійською та польською, щодня з 16:15 до 17:10.</p>
+        </article>
+
+        <article class="dir dir--sport">
+          <p class="dir__time num">9:00</p>
+          <h3>Спорт</h3>
+          <p>Рухливі ігри й зарядка зранку, плавання та хореографія з 10:40, рухливі ігри наприкінці дня.</p>
+        </article>
+
+        <article class="dir dir--art">
+          <div class="dir__text">
+            <p class="dir__time num">10:40</p>
+            <h3>Творчість</h3>
+            <p>Малювання, аплікація, квілінг, пап’є-маше, ліплення, музика, кулінарія.</p>
+            <p class="muted dir__note">10:40 художня майстерня та юні кухарята, 12:30 творча майстерня.</p>
+          </div>
+          <figure class="photo dir__photo">
+            <Picture src={craft} formats={["avif", "webp"]} widths={[480, 800, 1280]} sizes="(min-width: 1024px) 560px, 100vw" alt="Діти за столом роблять аплікацію із зайчиками на зеленому папері" loading="lazy" decoding="async" />
+          </figure>
+        </article>
+      </div>
+
+      <div class="care">
+        <h3 class="care__h">Щодня поруч</h3>
+        <ul class="care__list">
+          {care.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .program__lead { margin-top: var(--s-3); }
+  .program__grid { margin-top: var(--s-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .dir { border-top: 1px solid var(--night); padding-top: var(--s-2); min-width: 0; }
+  .dir__time { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3); line-height: 1; color: var(--ember); margin-bottom: var(--s-1); font-variant-numeric: lining-nums tabular-nums; }
+  .dir h3 { margin-bottom: var(--s-2); }
+  .dir p { max-width: 40ch; }
+  .dir__note { margin-top: var(--s-2); font-size: var(--fs-small); }
+  .dir__big { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font: 600 clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem)/1.15 var(--font-display); }
+  .dir--art { display: grid; gap: var(--s-3); }
+  .dir__photo { order: -1; }
+  .care { margin-top: var(--s-6); display: grid; gap: var(--s-2); }
+  .care__h { font-size: var(--fs-h3); }
+  .care__list { display: grid; gap: 0; }
+  .care__list li { padding-block: .75rem; border-bottom: 1px solid var(--line); font-size: var(--fs-lead); }
+
+  @media (min-width: 768px) {
+    .program__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .dir--dev, .dir--art { grid-column: 1 / -1; }
+    .dir--art { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s-4); align-items: start; }
+    .dir__photo { order: 0; }
+    .care__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  }
+  @media (min-width: 1024px) {
+    .program__h2, .program__lead { max-width: 18ch; }
+    .program__lead { max-width: 46ch; }
+    .program__grid { grid-template-columns: repeat(10, minmax(0, 1fr)); row-gap: var(--s-6); }
+    .dir--dev { grid-column: 1 / 7; grid-row: span 2; }
+    .dir--lang { grid-column: 7 / -1; }
+    .dir--sport { grid-column: 7 / -1; }
+    .dir--art { grid-column: 1 / -1; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); column-gap: var(--gutter); }
+    .dir__big { font-size: clamp(2.25rem, 1rem + 2.4vw, 3.5rem); line-height: 1.12; display: grid; gap: 0; }
+    .care { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); column-gap: var(--gutter); align-items: start; }
+    .care__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

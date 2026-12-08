@@ -1,0 +1,69 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { FUTURE_NOTE } from "../data/site";
+import room from "../assets/img/space-room.jpg";
+import snow from "../assets/img/space-craft-snowflake.jpg";
+import shelves from "../assets/img/space-shelves.jpg";
+// W-F005: 145 м² у новобудові. Photos: the client's own site (wp-content/uploads/2021/03).
+const rooms = ["Ігрова", "Спальня", "Їдальня", "Навчальні кімнати", "Два санвузли"];
+---
+<Section id="space" class="space surface-day section" rec="W-UX-R010,W-SP-R005">
+  <div class="container grid">
+    <p class="axis num" aria-hidden="true">145 м²</p>
+    <div class="body">
+      <h2 class="space__h2">Простір садочка: 145 м² у новобудові</h2>
+      <div class="space__layout" data-photos>
+        <figure class="photo space__big">
+          <Picture src={room} formats={["avif", "webp"]} widths={[480, 800, 1280]} sizes="(min-width: 1024px) 740px, 100vw" alt="Кімната садочка: відкриті полиці з іграшками й матеріалами для занять, диван і вазон" loading="lazy" decoding="async" />
+        </figure>
+        <div class="space__info">
+          <ul class="space__rooms">
+            {rooms.map((r) => <li>{r}</li>)}
+          </ul>
+          <p class="space__more"><FutureLink note={FUTURE_NOTE}>Галерея</FutureLink></p>
+        </div>
+        <figure class="photo space__small space__small--a">
+          <Picture src={snow} formats={["avif", "webp"]} widths={[400, 640, 960]} sizes="(min-width: 1024px) 300px, 70vw" alt="Хлопчик за столом робить паперові сніжинки" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="photo space__small space__small--b">
+          <Picture src={shelves} formats={["avif", "webp"]} widths={[400, 640, 960]} sizes="(min-width: 1024px) 300px, 70vw" alt="Дівчинка з виробом-мишкою біля полиць з іграшками" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .space__layout { margin-top: var(--s-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4) var(--gutter); }
+  .space__rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .space__rooms li { padding-block: .625rem; border-bottom: 1px solid var(--line); font-size: var(--fs-lead); }
+  .space__more { margin-top: var(--s-3); }
+  .space__info { order: -1; }
+  .space__small { width: 70%; justify-self: end; }
+  .space__small--b { display: none; }
+
+  /* Effect 5: photos open with clip-path, once (src/scripts/page.ts adds .is-armed, then .is-open). */
+  :global(.js) [data-photos].is-armed .photo img { clip-path: inset(0 0 100% 0); transition: clip-path var(--dur) var(--ease-out); }
+  :global(.js) [data-photos].is-armed .space__small--a img { transition-delay: 120ms; }
+  :global(.js) [data-photos].is-armed .space__small--b img { transition-delay: 240ms; }
+  :global(.js) [data-photos].is-armed.is-open .photo img { clip-path: inset(0 0 0 0); }
+
+  @media (min-width: 768px) {
+    .space__layout { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    .space__info { order: 0; }
+    .space__big { grid-column: 1 / 8; grid-row: 1; }
+    .space__info { grid-column: 1 / 8; grid-row: 2; }
+    .space__small { width: auto; justify-self: stretch; }
+    .space__small--a { grid-column: 8 / -1; grid-row: 1; align-self: end; }
+    .space__small--b { display: block; grid-column: 8 / -1; grid-row: 2; }
+    .space__rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    :global(.js) [data-photos].is-armed .photo img { clip-path: none; transition: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) [data-photos].is-armed .photo img { clip-path: none; transition: none; }
+  }
+</style>

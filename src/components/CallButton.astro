@@ -1,0 +1,19 @@
+---
+import Icon from "./Icon.astro";
+import { PHONE_MAIN } from "../data/site";
+// Primary action: call the director (W-F008). Always a real tel: link.
+interface Props { label?: string; variant?: "night" | "star"; block?: boolean; rec?: string; }
+const { label = "Подзвонити директору", variant = "night", block = false, rec = "W-UX-R002" } = Astro.props;
+---
+<a class:list={["btn", { "btn--star": variant === "star", "btn--block": block }]} href={PHONE_MAIN.href} data-rec={rec} data-cta="call">
+  <span>{label}</span><Icon name="phone" />
+</a>
+
+<style>
+  /* States of the primary action on top of .btn (site.css): focus ring follows the surface. */
+  a:focus-visible { outline-offset: 3px; }
+  a:active { transform: scale(.98); }
+  /* Never rendered disabled (tel: link); kept for completeness of the eight states. */
+  a[aria-disabled="true"], a:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+  @media (prefers-reduced-motion: reduce) { a:active { transform: none; } }
+</style>

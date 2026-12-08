@@ -1,0 +1,15 @@
+---
+import CallButton from "./CallButton.astro";
+// W-UX-R016: phones only. Shows after the hero leaves the screen, hides over the contacts and the footer (src/scripts/page.ts).
+---
+<div class="callbar" data-callbar>
+  <div class="callbar__in"><CallButton block rec="W-UX-R016,W-UX-R002" /></div>
+</div>
+
+<style>
+  .callbar { position: fixed; inset: auto 0 0 0; z-index: 40; padding: .75rem var(--space) calc(.75rem + env(safe-area-inset-bottom)); background: var(--white); border-top: 1px solid var(--line); transition: transform 260ms var(--ease-out), visibility 0s linear 0s; }
+  /* Hidden state lives in site.css under .js: without JS the bar simply stays (the footer reserves room for it). */
+  .callbar__in { max-width: 40rem; margin-inline: auto; }
+  @media (min-width: 1024px) { .callbar { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .callbar { transition: none; } }
+</style>

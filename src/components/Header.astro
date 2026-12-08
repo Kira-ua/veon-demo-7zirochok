@@ -1,0 +1,91 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/img/logo.png";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { NAV, PHONE_MAIN, PHONE_SECOND, INSTAGRAM, FACEBOOK, FUTURE_PAGES, FUTURE_NOTE } from "../data/site";
+---
+<header class="hdr" data-rec="W-UX-R006">
+  <div class="hdr__in container">
+    <a class="hdr__logo" href="#top" aria-label="7 Зірочок, на початок сторінки">
+      <Image src={logo} alt="" width={96} height={104} densities={[1, 2]} loading="eager" />
+    </a>
+    <nav class="hdr__nav" aria-label="Розділи сторінки">
+      <ul>
+        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="hdr__call">
+      <a class="hdr__phone num" href={PHONE_MAIN.href} data-rec="W-UX-R002">{PHONE_MAIN.label}</a>
+      <a class="btn hdr__btn" href={PHONE_MAIN.href} data-rec="W-UX-R002" data-cta="call">Подзвонити</a>
+      <a class="hdr__round" href={PHONE_MAIN.href} aria-label="Подзвонити директору" data-rec="W-UX-R002,W-UX-R016" data-cta="call"><Icon name="phone" /></a>
+      <button class="hdr__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="hdr__bars" aria-hidden="true"><span></span><span></span></span>
+        <span data-menu-label>Меню</span>
+      </button>
+    </div>
+  </div>
+  <div class="menu on-dark" id="menu" hidden data-menu>
+    <div class="container menu__in">
+      <nav aria-label="Меню">
+        <ul class="menu__main">
+          {NAV.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="menu__soon">
+        <p class="menu__title">Скоро на сайті</p>
+        <ul>
+          {FUTURE_PAGES.map((p) => <li><FutureLink note={FUTURE_NOTE}>{p}</FutureLink></li>)}
+        </ul>
+      </div>
+      <div class="menu__contacts">
+        <a class="menu__phone num" href={PHONE_MAIN.href} data-cta="call">{PHONE_MAIN.label}</a>
+        <a class="num" href={PHONE_SECOND.href}>{PHONE_SECOND.label}</a>
+        <p class="menu__social"><a href={INSTAGRAM} rel="noopener" target="_blank">Instagram</a><a href={FACEBOOK} rel="noopener" target="_blank">Facebook</a></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr { position: fixed; inset: 0 0 auto 0; z-index: 50; background: var(--white); border-bottom: 1px solid var(--line); }
+  .hdr__in { height: var(--header-h); display: flex; align-items: center; gap: var(--s-3); }
+  .hdr__logo { display: flex; align-items: center; flex: none; height: 100%; padding-block: 8px; }
+  .hdr__logo img { height: 100%; width: auto; }
+  .hdr__nav { display: none; margin-inline: auto; }
+  .hdr__nav ul { display: flex; gap: clamp(1rem, 0.2rem + 1.2vw, 2rem); }
+  .hdr__nav a { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: none; font-size: 1rem; font-weight: 450; position: relative; }
+  .hdr__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--ember-deep); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-micro) var(--ease-out); }
+  .hdr__nav a:hover::after, .hdr__nav a[aria-current="true"]::after { transform: scaleX(1); }
+  .hdr__call { display: flex; align-items: center; gap: var(--s-2); margin-left: auto; }
+  .hdr__phone { display: none; font-weight: 500; text-decoration: none; white-space: nowrap; min-height: var(--tap); align-items: center; }
+  .hdr__phone:hover { text-decoration: underline; text-decoration-color: var(--ember-deep); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+  .hdr__btn { display: none; min-height: 44px; padding-inline: 1.25rem; font-size: 1rem; }
+  .hdr__round { display: inline-flex; align-items: center; justify-content: center; width: var(--tap); height: var(--tap); border-radius: var(--radius-pill); background: var(--night); color: var(--white); }
+  .hdr__round :global(svg) { width: 20px; height: 20px; }
+  .hdr__menu { display: inline-flex; align-items: center; gap: .5rem; min-height: var(--tap); padding: 0 .875rem; border: 1px solid var(--night); border-radius: var(--radius-pill); background: var(--white); color: var(--night); font: 500 1rem/1 var(--font-body); cursor: pointer; }
+  .hdr__bars { display: grid; gap: 4px; width: 16px; }
+  .hdr__bars span { display: block; height: 2px; background: currentColor; transition: transform var(--dur-micro) var(--ease-out); }
+  .hdr__menu[aria-expanded="true"] .hdr__bars span:first-child { transform: translateY(3px) rotate(45deg); }
+  .hdr__menu[aria-expanded="true"] .hdr__bars span:last-child { transform: translateY(-3px) rotate(-45deg); }
+  :global(html:not(.js)) .hdr__menu { display: none; }
+
+  .menu { position: fixed; inset: var(--header-h) 0 0 0; background: var(--night); color: var(--white); overflow-y: auto; overscroll-behavior: contain; }
+  .menu__in { display: grid; gap: var(--s-5); padding-block: var(--s-4) var(--s-6); }
+  .menu__main a { display: flex; align-items: center; min-height: 52px; font: 600 1.75rem/1.1 var(--font-display); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--mist) 25%, transparent); }
+  .menu__title { color: var(--mist); font-size: var(--fs-small); margin-bottom: var(--s-1); }
+  .menu__soon ul { display: grid; gap: .25rem; }
+  .menu__contacts { display: grid; gap: var(--s-1); }
+  .menu__contacts a { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: none; }
+  .menu__phone { font: 700 1.75rem/1 var(--font-display); color: var(--sun); }
+  .menu__social { display: flex; gap: var(--s-3); }
+  .menu__social a { text-decoration: underline; text-underline-offset: .3em; }
+
+  @media (min-width: 1024px) {
+    .hdr__nav, .hdr__btn { display: flex; }
+    .hdr__round, .hdr__menu, .menu { display: none !important; }
+    .hdr__call { margin-left: 0; }
+  }
+  @media (min-width: 1200px) { .hdr__phone { display: inline-flex; } }
+  @media (prefers-reduced-motion: reduce) { .hdr__nav a::after, .hdr__bars span { transition: none; } }
+</style>

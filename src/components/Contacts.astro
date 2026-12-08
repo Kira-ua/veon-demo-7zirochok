@@ -1,0 +1,66 @@
+---
+import Section from "./Section.astro";
+import Stars from "./Stars.astro";
+import Icon from "./Icon.astro";
+import { PHONE_MAIN, PHONE_SECOND, EMAIL, INSTAGRAM, FACEBOOK, ADDRESS_SHORT, MAP_URL, HOURS } from "../data/site";
+// company.contacts + socials (confirmed). Друга адреса не показується до рішення клієнта (W-UX-R008).
+---
+<Section id="contacts" class="contacts surface-evening on-dark" rec="W-UX-R007,W-UX-R009,S-R009">
+  <div class="container grid">
+    <div class="body">
+      <Stars class="contacts__stars" />
+      <h2 class="contacts__h2">Контакти</h2>
+      <div class="contacts__grid">
+        <div class="contacts__main">
+          <a class="contacts__phone num" href={PHONE_MAIN.href} data-cta="call" data-rec="W-UX-R002">{PHONE_MAIN.label}</a>
+          <p class="muted contacts__who">Телефон директора, запис до садочка</p>
+        </div>
+        <div class="contacts__more">
+          <h3>Ще телефон і пошта</h3>
+          <a class="contacts__phone2 num" href={PHONE_SECOND.href}>{PHONE_SECOND.label}</a>
+          <a class="contacts__line" href={EMAIL.href}>{EMAIL.label}</a>
+        </div>
+        <div class="contacts__place">
+          <h3>Адреса й години</h3>
+          <p class="contacts__addr">{ADDRESS_SHORT}, Львів</p>
+          <p class="contacts__hours num">{HOURS}</p>
+          <a class="act" href={MAP_URL} target="_blank" rel="noopener" data-rec="W-UX-R009,W-SP-R004"><span>Відкрити на карті</span><Icon name="out" /><span class="visually-hidden">(відкриється в новій вкладці)</span></a>
+        </div>
+        <div class="contacts__social">
+          <h3>Соцмережі</h3>
+          <ul>
+            <li><a class="act" href={INSTAGRAM} target="_blank" rel="noopener"><span>Instagram</span><Icon name="out" /><span class="visually-hidden">(відкриється в новій вкладці)</span></a></li>
+            <li><a class="act" href={FACEBOOK} target="_blank" rel="noopener"><span>Facebook</span><Icon name="out" /><span class="visually-hidden">(відкриється в новій вкладці)</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .contacts { padding-block: var(--s-5) var(--section-y); border-top: 1px solid color-mix(in srgb, var(--mist) 25%, transparent); }
+  .contacts__stars { margin-bottom: var(--s-5); }
+  .contacts__grid { margin-top: var(--s-4); display: grid; gap: var(--s-5); }
+  .contacts__main { display: grid; justify-items: start; gap: .25rem; }
+  .contacts__phone { font: 700 var(--fs-phone)/1.05 var(--font-display); color: var(--sun); text-decoration: none; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+  .contacts__phone:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+  .contacts__phone2 { font: 500 var(--fs-lead)/1.2 var(--font-body); color: var(--white); text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }
+  .contacts__line { min-height: var(--tap); display: inline-flex; align-items: center; color: var(--white); text-underline-offset: .3em; overflow-wrap: anywhere; }
+  .contacts__more, .contacts__place, .contacts__social { display: grid; justify-items: start; gap: .25rem; }
+  .contacts h3 { font-size: var(--fs-lead); font-family: var(--font-body); font-weight: 500; color: var(--mist); margin-bottom: var(--s-1); }
+  .contacts__addr { font: 600 var(--fs-h3)/1.2 var(--font-display); }
+  .contacts__social ul { display: grid; }
+  @media (min-width: 768px) {
+    .contacts__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .contacts__main { grid-column: 1 / -1; }
+    .contacts__social { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .contacts__grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    .contacts__main { grid-column: 1 / -1; }
+    .contacts__more { grid-column: 1 / 4; }
+    .contacts__place { grid-column: 4 / 8; }
+    .contacts__social { grid-column: 8 / -1; }
+  }
+</style>

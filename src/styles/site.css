@@ -1,0 +1,86 @@
+/* Shared building blocks of the 7 Зірочок page. Values only through tokens.css. */
+html { scrollbar-color: var(--muted) var(--white); }
+::selection { background: var(--night); color: var(--sun); }
+.surface-evening ::selection { background: var(--sun); color: var(--night); }
+body { padding-top: var(--header-h); font-feature-settings: "lnum" 1; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: var(--lh-display); margin: 0; font-variant-numeric: lining-nums; }
+h2 { font-size: var(--fs-h2); font-weight: 700; }
+h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.15; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+
+/* Surfaces: the time of day */
+.surface-morning { background: var(--color-morning); color: var(--color-text); }
+.surface-day { background: var(--color-bg); color: var(--color-text); }
+.surface-evening { background: var(--color-evening); color: var(--color-on-evening); }
+
+/* 4 columns on phones, 12 from 1024 */
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+
+.section { padding-block: var(--section-y); }
+
+/* The time axis: every section carries its hour in the left margin */
+.axis { grid-column: 1 / -1; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3); line-height: 1; color: var(--color-accent); font-variant-numeric: lining-nums tabular-nums; margin-bottom: var(--s-3); }
+.surface-evening .axis { color: var(--color-star); }
+.body { grid-column: 1 / -1; min-width: 0; }
+@media (min-width: 1024px) {
+  .axis { grid-column: 1 / 3; font-size: clamp(1.75rem, 1rem + 1.2vw, 2.5rem); padding-top: .35em; margin: 0; }
+  .body { grid-column: 3 / -1; }
+}
+
+.lead { font-size: var(--fs-lead); line-height: 1.45; max-width: var(--measure); }
+.muted { color: var(--color-muted); }
+.surface-evening .muted { color: var(--color-on-evening-muted); }
+
+/* Buttons: pill, colour inverted to the surface */
+.btn { --btn-bg: var(--night); --btn-fg: var(--white);
+  display: inline-flex; align-items: center; justify-content: center; gap: .75rem; min-height: var(--btn-h); padding: 0 1.75rem;
+  border-radius: var(--radius-pill); background: var(--btn-bg); color: var(--btn-fg); font: 500 1.0625rem/1.1 var(--font-body);
+  text-decoration: none; border: 0; cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
+.btn svg { width: 1.125rem; height: 1.125rem; flex: none; transition: transform var(--dur-micro) var(--ease-out); }
+.btn:hover { transform: translateY(-2px); }
+.btn:hover svg { transform: translateX(4px); }
+.btn:active { transform: scale(.98); }
+.btn--star { --btn-bg: var(--sun); --btn-fg: var(--night); }
+.btn--block { width: 100%; }
+@media (max-width: 400px) { .btn { padding-inline: 1.125rem; gap: .5rem; font-size: 1rem; white-space: nowrap; } }
+@media (hover: none) { .btn:hover, .btn:hover svg { transform: none; } .btn:active { transform: scale(.98); } }
+
+/* Action link: body face, 2px underline, arrow as a separate graphic */
+.act { display: inline-flex; align-items: center; gap: .5rem; min-height: var(--tap); font-weight: 500; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; text-decoration-color: var(--color-accent-text); transition: text-decoration-color var(--dur-micro) var(--ease-out); }
+.act svg { width: 1rem; height: 1rem; flex: none; transition: transform var(--dur-micro) var(--ease-out); }
+.act:hover { text-decoration-color: currentColor; }
+.act:hover svg { transform: translateX(4px); }
+.act--down:hover svg { transform: translateY(3px); }
+.surface-morning .act { text-decoration-color: var(--night); }
+.surface-evening .act { text-decoration-color: var(--sun); }
+
+/* FutureLink: part of the design, muted with a dotted underline and a note */
+.future-link { color: var(--color-muted); text-decoration: underline dotted 1px; text-underline-offset: .3em; min-height: var(--tap); }
+.surface-evening .future-link, .on-dark .future-link { color: var(--color-on-evening-muted); }
+.future-link .future-link__note[aria-hidden="true"] { left: 0; transform: translateY(-4px); background: var(--night); color: var(--white); font-family: var(--font-body); font-size: .8125rem; text-decoration: none; top: calc(100% + .25rem); }
+.on-dark .future-link .future-link__note[aria-hidden="true"], .surface-evening .future-link .future-link__note[aria-hidden="true"] { background: var(--white); color: var(--night); }
+.future-link:hover .future-link__note, .future-link:focus .future-link__note, .future-link:focus-visible .future-link__note { opacity: 1; transform: translateY(0); }
+.future-link:focus:not(:focus-visible) { outline: none; }
+
+/* Client photo frame */
+.photo { margin: 0; min-width: 0; }
+.photo img { width: 100%; height: auto; border-radius: var(--radius); background: var(--color-placeholder); }
+
+/* Seven stars */
+.stars { --star-unit: clamp(1.25rem, 0.9rem + 1.2vw, 2rem); display: flex; align-items: flex-end; gap: clamp(.5rem, .3rem + .8vw, 1.25rem); color: var(--color-star); }
+.stars svg { width: var(--star, 1.5rem); height: var(--star, 1.5rem); transform-origin: 50% 60%; }
+.js .stars:not(.is-lit) svg { opacity: 0; transform: scale(.6); }
+.stars svg { transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out); transition-delay: calc(var(--i) * var(--star-step)); }
+
+/* Bottom call bar (CallBar.astro): hidden until the script shows it after the hero */
+.js .callbar:not(.is-shown) { transform: translateY(110%); visibility: hidden; transition: transform 260ms var(--ease-out), visibility 0s linear 260ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .callbar:not(.is-shown) { transition: none; }
+  .btn:hover, .btn:hover svg, .act:hover svg, .btn:active { transform: none; }
+  .js .stars:not(.is-lit) svg { opacity: 1; transform: none; }
+}

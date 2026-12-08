@@ -1,0 +1,91 @@
+---
+import Section from "./Section.astro";
+import Stars from "./Stars.astro";
+import { SCHEDULE } from "../data/site";
+// W-F022: the real schedule. The last slot moves to the evening band with the seven stars.
+const dayPart = SCHEDULE.slice(0, -1);
+const last = SCHEDULE[SCHEDULE.length - 1]!;
+---
+<Section id="day" class="day surface-day" rec="W-UX-R010">
+  <div class="container grid day__head">
+    <p class="axis num" aria-hidden="true">8:00–20:00</p>
+    <div class="body">
+      <h2>Один день у садочку: з 8:00 до 20:00</h2>
+      <p class="lead day__lead">Орієнтовний розпорядок. Сон за потреби: за заявою батьків дитина може не спати.</p>
+    </div>
+  </div>
+
+  <div class="container grid">
+    <ol class="sched body" data-schedule>
+      {dayPart.map((s) => (
+        <li class:list={["sched__row", `is-${s.period}`]} data-slot>
+          <span class="sched__gutter" aria-hidden="true"><span></span></span>
+          <span class="sched__time num">{s.from}<span class="sched__to">–{s.to}</span></span>
+          <span class="sched__what">{s.what}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="day__evening surface-evening on-dark">
+    <div class="container grid">
+      <div class="body day__end">
+        <p class="sched__row is-evening is-last" data-slot>
+          <span class="sched__gutter" aria-hidden="true"><span></span></span>
+          <span class="sched__time num">{last.from}<span class="sched__to">–{last.to}</span></span>
+          <span class="sched__what">{last.what}</span>
+        </p>
+        <div class="day__pickup">
+          <p class="day__pickup-text">О 20:00 ви забираєте дитину.</p>
+          <Stars class="day__stars" />
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .day { padding-top: var(--section-y); }
+  .day__lead { margin-top: var(--s-3); }
+  .day__head { margin-bottom: var(--s-5); }
+  .sched { display: grid; }
+  .sched__row { display: grid; grid-template-columns: 6px minmax(0, 4.75rem) minmax(0, 1fr); column-gap: var(--s-2); align-items: baseline; padding-block: .875rem; border-bottom: 1px solid var(--line); position: relative; margin: 0; }
+  .sched__gutter { align-self: stretch; position: relative; margin-block: -.875rem; background: var(--line); }
+  .sched__gutter span { position: absolute; inset: 0; clip-path: inset(0 0 0 0); }
+  .is-morning .sched__gutter span { background: var(--sun); }
+  .is-day .sched__gutter span { background: var(--mist); }
+  .is-afternoon .sched__gutter span { background: var(--ember); }
+  .is-evening .sched__gutter span { background: var(--night); }
+  .sched__time { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.1; color: var(--ember); font-variant-numeric: lining-nums tabular-nums; }
+  .sched__to { display: block; font-family: var(--font-body); font-weight: 400; font-size: var(--fs-small); color: var(--muted); }
+  .sched__what { font-size: var(--fs-lead); line-height: 1.4; }
+  .sched__row.is-active .sched__what { font-weight: 500; }
+
+  .day__evening { margin-top: var(--s-6); padding-block: var(--s-5) var(--section-y); }
+  .day__evening .sched__row { border-bottom-color: color-mix(in srgb, var(--mist) 30%, transparent); }
+  .day__evening .sched__gutter { background: color-mix(in srgb, var(--mist) 30%, transparent); }
+  .day__evening .sched__gutter span { background: var(--sun); }
+  .day__evening .sched__time { color: var(--sun); }
+  .day__evening .sched__to { color: var(--mist); }
+  .day__pickup { margin-top: var(--s-5); display: grid; gap: var(--s-4); }
+  .day__pickup-text { font: 500 italic var(--fs-h2)/1.1 var(--font-display); max-width: 16ch; }
+
+  /* Effect 2: the day is "lived" while scrolling: the gutter of a row fills when it reaches the middle of the screen. */
+  :global(.js) .sched[data-live] .sched__gutter span { clip-path: inset(0 0 100% 0); transition: clip-path var(--dur-step) var(--ease-out); }
+  :global(.js) .sched[data-live] .sched__row.is-passed .sched__gutter span { clip-path: inset(0 0 0 0); }
+  .sched__what { transition: color var(--dur-step) var(--ease-out); }
+
+  @media (min-width: 1024px) {
+    .sched__row { grid-template-columns: 8px minmax(0, 2fr) minmax(0, 8fr); column-gap: var(--gutter); padding-block: 1rem; }
+    .sched__gutter { margin-block: -1rem; }
+    .sched__time { font-size: 1.875rem; display: flex; align-items: baseline; gap: .5rem; }
+    .sched__to { display: inline; }
+    .day__pickup { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  }
+  @media (max-width: 767px) {
+    :global(.js) .sched[data-live] .sched__gutter span { clip-path: inset(0 0 0 0); transition: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .sched[data-live] .sched__gutter span { clip-path: inset(0 0 0 0); transition: none; }
+  }
+</style>
